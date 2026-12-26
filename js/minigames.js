@@ -8,7 +8,7 @@
     dive: () => `Hold up <b>0 to 5 fingers</b> for how deep you dive. Deeper pays more. If the cave gives way above you, you get nothing but ${R.bustNoise} noise. The deepest diver who makes it back gets ${R.diveDeepest} extra.`,
     grab: e => `There are <b>${e.pot} glim</b> on the table. <b>Open hand</b> to share, <b>fist</b> to grab. One grabber takes it all. If two or more grab, they get nothing but ${R.grabNoise} noise each, and the sharers split it.`,
     trial: () => `Somebody has been noisy, and the town wants a name. On “show”, <b>point at a player</b>. Whoever gets the most fingers pays ${R.trial} glim to each accuser. If it’s a tie, everyone shouts and makes 1 noise.`,
-    toast: () => `Raise a lantern to a neighbour. On “show”, <b>point at a player</b>. Each finger earns them ${R.toast} glim. If two of you point <b>at each other</b>, you both get ${R.toastMutual} more.`
+    toast: () => `Raise a lantern to a neighbor. On “show”, <b>point at a player</b>. Each finger earns them ${R.toast} glim. If two of you point <b>at each other</b>, you both get ${R.toastMutual} more.`
   };
   const lot = e => ({ pearl: `${ic('pearl')} <b>a moon pearl</b>`, curios: `${ic('curio')} <b>three curios</b>`, hat: `${ic('hat')} <b>the Keeper’s Hat</b>`, stall: `${ic('stall')} <b>${HB.NODES[e.stall || 1].name}</b>, a stall in ${HB.DISTRICTS[HB.NODES[e.stall || 1].d].name}` }[e.lot]);
   const click = (root, sel) => new Promise(r => { const b = root.querySelector(sel); b.onclick = () => { A.sfx('click'); r(); }; });
@@ -46,7 +46,7 @@
     } else if (ev.t === 'auction') {
       frame(`<div class="show">${P.map(i => tile(i, '?')).join('')}</div>`, `Bidding for ${lot(ev).replace(/<svg.*?<\/svg>\s*/, '').replace(/<\/?b>/g, '')}`); await S.wait(500);
       for (const i of P.slice().sort((a, b) => ev.v[a] - ev.v[b])) { sh(i).querySelector('.v').textContent = ev.v[i]; A.sfx('hop', ev.v[i]); await S.wait(330); } await S.wait(400);
-      P.forEach(i => { if (ev.v.filter(x => x === ev.v[i]).length > 1 || !ev.v[i]) sh(i).classList.add('dud'); }); if (ev.v.some((x, i) => x && ev.v.indexOf(x) !== i)) A.sfx('bad'); await S.wait(800); if (ev.win >= 0) { sh(ev.win).classList.add('win'); A.sfx('hat'); } out(ev.win < 0 ? 'Every bid cancelled out. No sale!' : `${U.name(ev.win)} wins it for ${ev.pay} glim.`);
+      P.forEach(i => { if (ev.v.filter(x => x === ev.v[i]).length > 1 || !ev.v[i]) sh(i).classList.add('dud'); }); if (ev.v.some((x, i) => x && ev.v.indexOf(x) !== i)) A.sfx('bad'); await S.wait(800); if (ev.win >= 0) { sh(ev.win).classList.add('win'); A.sfx('hat'); } out(ev.win < 0 ? 'Every bid canceled out. No sale!' : `${U.name(ev.win)} wins it for ${ev.pay} glim.`);
     } else if (ev.t === 'grab') {
       frame(`<div class="show">${P.map(i => tile(i, '?')).join('')}</div>`, `${ev.pot} glim on the table`); await S.wait(500); for (const i of P) { sh(i).querySelector('.v').innerHTML = ev.v[i] ? ic('grab') : ic('fingers'); A.sfx(ev.v[i] ? 'hit' : 'hop', 4); await S.wait(260); } await S.wait(500);
       P.forEach(i => { if (net[i] > 0) sh(i).classList.add('win'); else if (noise[i]) sh(i).classList.add('dud'); }); amt(); A.sfx(ev.kind === 'clash' ? 'bad' : 'cheer'); out(ev.kind === 'share' ? 'Nobody grabbed. The town shares it, a bit surprised.' : ev.kind === 'solo' ? `${U.name(ev.v.indexOf(1))} grabs the lot!` : 'Too many hands. The grabbers get nothing but noise.');

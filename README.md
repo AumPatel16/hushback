@@ -10,8 +10,8 @@ A party board game for 4 to 8 players on one shared screen. It runs in a web bro
 
 1. Open the game on a laptop in Chrome, Edge, Safari or Firefox.
 2. Put the laptop on the TV with HDMI, AirPlay or Cast.
-3. Press **Play**, pick your merchants, and leave the how-to-play film ticked. It takes about two minutes.
-4. Press **F** for full screen. Pass the mouse or trackpad around, or let one person click.
+3. Press **Watch how to play** for the 90-second video. It also plays before your first game, unless you untick it.
+4. Press **Play**, pick your merchants, then press **F** for full screen. Pass the mouse or trackpad around, or let one person click.
 
 Empty seats can be played by the computer. The game saves itself after every move, so you can close it and continue later on the same computer.
 
@@ -20,7 +20,7 @@ Empty seats can be played by the computer. The game saves itself after every mov
 There is nothing to build or install.
 
 1. Create a new public repository on GitHub.
-2. Choose **Add file, then Upload files**, and drag in everything in this folder: `index.html`, `README.md`, and the `css`, `js` and `tests` folders.
+2. Choose **Add file, then Upload files**, and drag in everything in this folder: `index.html`, `README.md`, and the `css`, `js`, `media`, `tests` and `tools` folders.
 3. Commit the files.
 4. Open **Settings, then Pages**. Under **Branch**, choose `main` and `/ (root)`, then **Save**.
 5. After a minute or two your game is at `https://YOUR-NAME.github.io/YOUR-REPOSITORY/`.
@@ -42,7 +42,7 @@ python3 -m http.server 8000
 - **Tiptoe:** move one die. The other die rings the market bell, and every stall with that number pays its owner, whoever's turn it is.
 - **Stomp:** move both dice. You go further, but no bell rings and you make noise.
 
-**Stalls** cost glim to buy and upgrade. They pay you on their bell, and visitors pay you a toll. Own all three of a colour and tolls double, plus 2 pearls at sunrise.
+**Stalls** cost glim to buy and upgrade. They pay you on their bell, and visitors pay you a toll. Own all three of a color and tolls double, plus 2 pearls at sunrise.
 
 **The Pale Moth** sells moon pearls. Reach her with the money, buy one, and she flies off somewhere new.
 
@@ -58,7 +58,7 @@ Hushback is an original game. It borrows ideas from games people love, not their
 
 | Game | What makes it fun | What it became here |
 | --- | --- | --- |
-| Monopoly | Owning places, rent, haggling | Stalls, tolls, full colours, deals |
+| Monopoly | Owning places, rent, haggling | Stalls, tolls, full colors, deals |
 | Catan | You earn on other people's turns | The market bell |
 | Snakes and Ladders | Sudden leaps | Blowholes that launch you |
 | Risk | Attacking a rival face to face | Scuffles and the Crooked Deed |
@@ -94,4 +94,8 @@ These numbers come from computer players. Playing times shown in the game are es
 - `js/scene.js`, `js/models.js`: the 3D world
 - `js/hud.js`, `js/minigames.js`, `js/icons.js`: panels, hourly games, icons
 - `js/audio.js`: music and sound, made live in the browser
-- `js/intro.js`: the opening film. `js/main.js`: ties it together
+- `js/video.js`: plays the video. `js/main.js`: ties it together
+- `media/how-to-play.mp4`: the how-to-play video
+- `tools/`: makes the video (macOS with Chrome). Edit `tools/script.js`, run `tools/voice.py` to record it, then `tools/film.py` to film it
+
+The narrator is [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), an open AI voice under the Apache 2.0 license, which allows public and commercial use. The voice is `af_heart` at speed 0.95.

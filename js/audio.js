@@ -1,13 +1,13 @@
 /* Hushback: every sound is synthesised here with Web Audio. No audio files. */
 (function () {
-  const HB = window.HB; let C = null, master, mus, sfx, verb, tension = 0, playing = false, next = 0, beat = 0, noiseBuf;
-  const A = HB.audio = { music: true, sound: true, voice: true };
+  const HB = window.HB; let C = null, master, all, mus, sfx, verb, tension = 0, playing = false, next = 0, beat = 0, noiseBuf;
+  const A = HB.audio = { music: true, sound: true };
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
 
   A.start = () => {
     if (C) { if (C.state === 'suspended') C.resume(); return; }
     const X = window.AudioContext || window.webkitAudioContext; if (!X) return;
-    C = new X(); master = C.createDynamicsCompressor(); master.connect(C.destination);
+    C = new X(); all = C.createGain(); all.gain.value = ducked ? 0 : 1; all.connect(C.destination); master = C.createDynamicsCompressor(); master.connect(all);
     mus = C.createGain(); sfx = C.createGain(); mus.gain.value = A.music ? .30 : 0; sfx.gain.value = A.sound ? .6 : 0;
     verb = C.createConvolver(); const len = C.sampleRate * 2.2, b = C.createBuffer(2, len, C.sampleRate);
     for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); } verb.buffer = b;
@@ -16,6 +16,7 @@
     next = C.currentTime + .1; setInterval(schedule, 90);
   };
   A.set = (k, on) => { A[k] = on; if (!C) return; if (k === 'music') mus.gain.setTargetAtTime(on ? .30 : 0, C.currentTime, .1); if (k === 'sound') sfx.gain.setTargetAtTime(on ? .6 : 0, C.currentTime, .05); };
+  let ducked = false; A.duck = on => { ducked = on; if (C) all.gain.setTargetAtTime(on ? 0 : 1, C.currentTime, on ? .08 : .4); }; // silent while the video plays
   A.tension = t => { tension = t; };
   A.play = on => { playing = on; if (C) next = Math.max(next, C.currentTime + .05); };
 
@@ -72,17 +73,4 @@
     win: t => { const n = [62, 66, 69, 74, 69, 74, 78, 81, 86]; n.forEach((m, i) => { pluck(t + i * .15, m, .4); bell(t + i * .15, m + 12, .1, 1.5); }); [50, 57, 62, 66, 69].forEach(m => tone(.2, t + 1.35, hz(m), 3, .14, 'triangle')); }
   };
   A.sfx = (n, k) => { if (!C || !A.sound || C.state !== 'running' || !S[n]) return; try { S[n](C.currentTime + .005, k); } catch (e) { /* a sound must never stop the game */ } };
-
-  // Narration with the browser's own voice.
-  const syn = window.speechSynthesis; let voice = null;
-  const choose = () => { if (!syn) return; const v = syn.getVoices().filter(x => /^en/i.test(x.lang)); const like = [/natural/i, /google uk english female/i, /google us english/i, /samantha|serena|daniel|karen|moira/i, /premium|enhanced/i]; for (const r of like) { voice = v.find(x => r.test(x.name)); if (voice) return; } voice = v.find(x => x.default) || v[0] || null; };
-  if (syn) { choose(); try { syn.addEventListener('voiceschanged', choose); } catch (e) { syn.onvoiceschanged = choose; } }
-  A.canSpeak = () => !!(syn && syn.getVoices().length);
-  A.speak = txt => new Promise(res => {
-    if (!syn || !A.voice || !syn.getVoices().length) return res(false);
-    const u = new SpeechSynthesisUtterance(txt); if (voice) u.voice = voice; u.rate = 1.02; u.pitch = 1; let done = false; const end = () => { if (!done) { done = true; res(true); } };
-    let began = false; u.onstart = () => { began = true; }; u.onend = end; u.onerror = end; A._u = u; syn.cancel(); syn.speak(u); setTimeout(() => { if (!began) end(); }, 1200); setTimeout(end, 1500 + txt.length * 95); // some browsers never report the end
-  });
-  A.hush = () => { if (syn) syn.cancel(); };
-  A.pauseVoice = p => { if (syn) p ? syn.pause() : syn.resume(); };
 })();

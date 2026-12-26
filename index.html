@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Hushback board game</title>
-<meta name="claude:search" content="Hushback is a party board game for 4 to 8 players, played on one shared TV or laptop screen. Players roll dice, buy market stalls, collect tolls and moon pearls, and bet on mini-games in a town built on a sleeping giant turtle, while trying not to wake him. It shows a colourful 3D night market at sea, and opens with a narrated how-to-play video. Computer players can fill empty seats.">
+<meta name="claude:search" content="Hushback is a party board game for 4 to 8 players, played on one shared TV or laptop screen. Players roll dice, buy market stalls, collect tolls and moon pearls, and bet on mini-games in a town built on a sleeping giant turtle, while trying not to wake him. It shows a colorful 3D night market at sea, and opens with a narrated how-to-play video. Computer players can fill empty seats.">
 <meta name="description" content="A party board game for 4 to 8 players on one TV. Get rich in the night market. Don't wake the turtle it's built on.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b2836">
@@ -28,7 +28,7 @@
 <script>
 /* Load the 3D library, then the game's files in order. Try again if the network drops one, and say so if it can't be done. */
 (function () {
-  var files = ['board', 'engine', 'bots', 'icons', 'audio', 'models', 'scene', 'hud', 'minigames', 'intro', 'main'].map(function (n) { return 'js/' + n + '.js'; });
+  var files = ['board', 'engine', 'bots', 'icons', 'audio', 'models', 'scene', 'hud', 'minigames', 'video', 'main'].map(function (n) { return 'js/' + n + '.js'; });
   var three = ['https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js', 'https://unpkg.com/three@0.149.0/build/three.min.js'];
   var add = function (url, ok, no) { var s = document.createElement('script'); s.src = url; s.onload = ok; s.onerror = function () { s.remove(); no(); }; document.body.appendChild(s); };
   var fail = function (t) { document.getElementById('loadmsg').textContent = t; };

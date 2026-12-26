@@ -11,7 +11,7 @@ window.monkey = async ({ games = 1, players = 6, bots = 1, length = 'short', ins
     const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, e = document.elementFromPoint(x, y); if (!r.width) return;
     const ok = e && (e === b || b.contains(e)); if (!ok && !b.closest('.card')) out.covered[what] = `${Math.round(x)},${Math.round(y)} of ${innerWidth}x${innerHeight}, under ${e ? (e.id || e.className || e.tagName) : 'nothing'}`; };
   const start = () => { const l = HB.CHARS.map((c, i) => i).sort(() => Math.random() - .5).slice(0, players); $('#stage').innerHTML = ''; HB.debug.begin(l.map((c, k) => ({ name: HB.CHARS[c].name, char: c, color: c, bot: k < bots })), length, false); };
-  const music = [HB.audio.music, HB.audio.sound, HB.audio.voice]; S.instant = instant; start(); let sig = '', since = performance.now();
+  const music = [HB.audio.music, HB.audio.sound]; S.instant = instant; start(); let sig = '', since = performance.now();
   while (out.games < games && performance.now() - t0 < limit * 1000) {
     await nap(instant ? 0 : 1); S.speed = instant ? 50 : 1; if (!instant) for (let k = 0; k < speed; k++) { S.step(.05); await null; } const ov = $$('#stage .ov').pop(), g = HB.game;
     const now = [g.phase, g.hour, g.turn, JSON.stringify(g.players.map(p => [p.coins, p.pos])), ov ? ov.innerHTML.length : 0, $('#panel').innerHTML.length, out.clicks].join(); if (now !== sig) { sig = now; since = performance.now(); } else { out.longest = Math.max(out.longest, performance.now() - since); if (performance.now() - since > 12000) { note(`stuck: phase ${g.phase}, panel "${$('#panel').innerText.slice(0, 80)}", stage "${ov ? ov.innerText.slice(0, 80) : ''}"`); break; } }
@@ -25,5 +25,5 @@ window.monkey = async ({ games = 1, players = 6, bots = 1, length = 'short', ins
     if (what === 'tools' && b.dataset.a === 'quit') { b.click(); await nap(5); $('#yes').click(); await nap(30); const r = $('#res'); if (!r) { note('no saved game to continue after quitting in phase ' + g.phase); start(); } else r.click(); out.screens['quit and continue'] = (out.screens['quit and continue'] || 0) + 1; await nap(10); continue; }
     reach(b, what); out.screens[what] = (out.screens[what] || 0) + 1; out.clicks++; b.click();
   }
-  removeEventListener('error', onErr); removeEventListener('unhandledrejection', onErr); console.error = ce; S.instant = false; S.speed = 1; [HB.audio.music, HB.audio.sound, HB.audio.voice] = music; out.seconds = Math.round((performance.now() - t0) / 1000); return out;
+  removeEventListener('error', onErr); removeEventListener('unhandledrejection', onErr); console.error = ce; S.instant = false; S.speed = 1; [HB.audio.music, HB.audio.sound] = music; out.seconds = Math.round((performance.now() - t0) / 1000); return out;
 };

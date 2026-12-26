@@ -69,7 +69,7 @@
     goat:     { name: 'Scapegoat',       text: 'Hand up to 3 of your noise to any player.', w: 3 },
     cake:     { name: 'Honey Cake',      text: 'Feed Hushback. All of your noise is gone.', w: 2 },
     lamp:     { name: 'Moth Lamp',       text: 'Call the Moth to the space 3 steps ahead of you.', w: 2 },
-    umbrella: { name: 'Umbrella',        text: 'Keep it. The next toll or fine you owe is cancelled.', w: 3, passive: true },
+    umbrella: { name: 'Umbrella',        text: 'Keep it. The next toll or fine you owe is canceled.', w: 3, passive: true },
     deed:     { name: 'Crooked Deed',    text: 'Force a player to sell you a level 1 stall at cost.', w: 2 },
     espresso: { name: 'Double Espresso', text: 'Take another turn after this one.', w: 2 },
     cracker:  { name: 'Firecracker',     text: 'Throw it at a player. They get 3 noise.', w: 3 },

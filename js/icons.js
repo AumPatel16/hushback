@@ -1,4 +1,4 @@
-/* Hushback: hand-drawn icon set. Each icon is a list of [colour, SVG path] on a 64 x 64 grid,
+/* Hushback: hand-drawn icon set. Each icon is a list of [color, SVG path] on a 64 x 64 grid,
    used both as SVG in the interface and as canvas drawings on the 3D tiles. */
 (function (G) {
   const HB = G.HB = G.HB || {};
@@ -23,6 +23,7 @@
     bell: [[Y, 'M32 6q4 0 4 5 14 4 14 24l6 10H8l6-10q0-20 14-24 0-5 4-5z'], ['#b8741a', c(32, 51, 6)], ['#ffe39a', 'M22 20q-4 6-4 15h5q0-10 4-15z']],
     foot: [[T, 'M20 10q12-4 12 12 0 8 6 14 10 4 14 10 3 10-10 10H18q-6 0-6-8 0-10 2-18-2-14 6-20z'], ['#8fd0c8', 'M12 50h42v6q0 2-4 2H16q-4 0-4-4z']],
     stomp: [[Rr, 'M22 4h16v22q14 2 16 14v6H20z'], ['#a63c30', 'M20 46h36v6H20z'], [Y, 'M4 58l8-10 4 8 6-6v8zM60 60l-8-5-4 5z']],
+    play: [['currentColor', 'M20 10q0-6 5-3l28 20q6 5 0 10L25 57q-5 3-5-3z']],
     dice: [[W, 'M10 14q0-6 6-6h32q6 0 6 6v32q0 6-6 6H16q-6 0-6-6z'], [K, c(22, 20, 4.5)], [K, c(42, 20, 4.5)], [K, c(32, 30, 4.5)], [K, c(22, 40, 4.5)], [K, c(42, 40, 4.5)]],
     deal: [['#e0a878', 'M2 24l14-6 16 6-6 18-8 4L2 40z'], ['#c98a5a', 'M62 24l-14-6-16 4-8 12q6 6 12-2l16 14 10-6z'], [T, 'M0 22l8-3 4 22-8 3zM64 22l-8-3-4 22 8 3z']],
     flood: [['#4fa9c9', 'M4 22q7-9 14 0t14 0 14 0 14 0v9q-7 9-14 0t-14 0-14 0-14 0z'], ['#2f7fa3', 'M4 40q7-9 14 0t14 0 14 0 14 0v9q-7 9-14 0t-14 0-14 0-14 0z']],
