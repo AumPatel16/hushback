@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hushback board game</title>
+<meta name="claude:search" content="Hushback is a party board game for 4 to 8 players, played on one shared TV or laptop screen. Players roll dice, buy market stalls, collect tolls and moon pearls, and bet on mini-games in a town built on a sleeping giant turtle, while trying not to wake him. It shows a colourful 3D night market at sea, and opens with a narrated how-to-play video. Computer players can fill empty seats.">
+<meta name="description" content="A party board game for 4 to 8 players on one TV. Get rich in the night market. Don't wake the turtle it's built on.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2836">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%230b2836'/%3E%3Cellipse cx='32' cy='36' rx='22' ry='17' fill='%237fb24a'/%3E%3Ccircle cx='32' cy='54' r='8' fill='%236fa08a'/%3E%3Cpath d='M24 26h16l5 11-13 9-13-9z' fill='%23ffc145'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sansita+Swashed:wght@600;800&family=Sansita:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="cv" aria-label="The town of Lull on Hushback's shell"></canvas>
+<div id="tags"></div>
+<div id="hud" hidden>
+  <aside id="players" aria-label="Players"></aside>
+  <header id="top"></header>
+  <aside id="side"><section id="panel" aria-live="polite"></section><section id="goals"></section><section id="log" aria-label="What just happened"></section></aside>
+</div>
+<div id="flash"></div>
+<div id="stage"></div>
+<nav id="tools" hidden></nav>
+<div id="load"><h1>Hushback</h1><p id="loadmsg">Lighting the lanterns…</p></div>
+<script>
+/* Load the 3D library, then the game's files in order. Try again if the network drops one, and say so if it can't be done. */
+(function () {
+  var files = ['board', 'engine', 'bots', 'icons', 'audio', 'models', 'scene', 'hud', 'minigames', 'intro', 'main'].map(function (n) { return 'js/' + n + '.js'; });
+  var three = ['https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js', 'https://unpkg.com/three@0.149.0/build/three.min.js'];
+  var add = function (url, ok, no) { var s = document.createElement('script'); s.src = url; s.onload = ok; s.onerror = function () { s.remove(); no(); }; document.body.appendChild(s); };
+  var fail = function (t) { document.getElementById('loadmsg').textContent = t; };
+  var next = function (i, tries) { if (i < files.length) add(files[i], function () { next(i + 1, 0); }, function () { if (tries < 4) setTimeout(function () { next(i, tries + 1); }, 400 * (tries + 1)); else fail('Part of the game didn’t arrive. Check the internet connection, then reload this page.'); }); };
+  var lib = function (k) { add(three[k % 2], function () { next(0, 0); }, function () { if (k < 5) setTimeout(function () { lib(k + 1); }, 300 * k); else fail('Hushback needs an internet connection to load its 3D engine. Check the connection, then reload this page.'); }); };
+  files.forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = f; document.head.appendChild(l); });
+  lib(0);
+})();
+</script>
+</body>
+</html>
